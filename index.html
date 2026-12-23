@@ -1,0 +1,216 @@
+=<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 VIP Experience | Fares Dev Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-romantic">
+
+  <!-- خلفية الجسيمات والقلوب/النجوم والألعاب النارية -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- الشريط العلوي: شريط التقدم + زر المخرج المخفي -->
+  <header class="top-bar">
+    <div class="progress-wrapper">
+      <span id="stage-label" class="stage-badge">المرحلة 1 / 7</span>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+    <button id="open-studio-btn" class="studio-trigger" title="تخصيص للعميل (D)">⚙️ تخصيص</button>
+  </header>
+
+  <!-- الحاوية الرئيسية للمراحل الـ 7 -->
+  <main class="stages-container">
+
+    <!-- المرحلة 1: الظرف الملكي المقفول -->
+    <section id="stage-1" class="stage-card active">
+      <div class="pill-tag">SPECIAL 2027 INVITATION</div>
+      <h1 class="main-heading">رسالة خاصة لـ <span id="display-receiver" class="highlight-text">أغلى الناس</span></h1>
+      <p class="sub-text">من <strong id="display-sender">فارس</strong> • بمناسبة دخول عام 2027</p>
+
+      <div id="envelope-wrapper" class="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="wax-seal">
+            <span>2027</span>
+          </div>
+          <p class="tap-hint">اضغط على الختم لفتح المفاجأة ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المرحلة 2: عداد رحلة 2026 + مشغل الرسالة الصوتية -->
+    <section id="stage-2" class="stage-card">
+      <div class="pill-tag">CHAPTER 01 // OUR TIMELINE</div>
+      <h2 class="card-title">بقالنا قد إيه سوا؟ ⏳</h2>
+      <p class="sub-text">من يوم <span id="display-start-date" class="highlight-text">19 / 04 / 2026</span> وكل ثانية بتعدي بتحلو أكتر</p>
+
+      <div class="counter-grid">
+        <div class="time-box"><span id="cnt-days">00</span><small>يوم</small></div>
+        <div class="time-box"><span id="cnt-hours">00</span><small>ساعة</small></div>
+        <div class="time-box"><span id="cnt-mins">00</span><small>دقيقة</small></div>
+        <div class="time-box"><span id="cnt-secs">00</span><small>ثانية</small></div>
+      </div>
+
+      <!-- مشغل الصوت مع موجات متحركة -->
+      <div class="audio-player-card">
+        <button id="play-audio-btn" class="play-circle">▶</button>
+        <div class="audio-info">
+          <span id="audio-title">رسالة صوتية / أغنية خاصة لـ 2027 🎵</span>
+          <div id="visualizer" class="visualizer-bars">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <audio id="bg-audio" loop></audio>
+      </div>
+
+      <button class="next-btn" data-next="3">كمّل المفاجأة ✨</button>
+    </section>
+
+    <!-- المرحلة 3: ألبوم الذكريات التفاعلي (3D Flip Cards) -->
+    <section id="stage-3" class="stage-card wide-card">
+      <div class="pill-tag">CHAPTER 02 // 2026 MEMORIES</div>
+      <h2 class="card-title">أحلى لحظاتنا في 2026 📸</h2>
+      <p class="sub-text">اضغط على أي صورة عشان تتقلب وتقرأ القصة اللي وراها</p>
+
+      <div id="memory-cards-grid" class="flip-grid">
+        <!-- الكروت بتتبني ديناميكياً من JavaScript -->
+      </div>
+
+      <button class="next-btn" data-next="4">اللي بعده 💌</button>
+    </section>
+
+    <!-- المرحلة 4: الرسالة السرية (Cinematic Typewriter Letter) -->
+    <section id="stage-4" class="stage-card">
+      <div class="pill-tag">CHAPTER 03 // FROM THE HEART</div>
+      <h2 class="card-title">كلام من القلب قبل 2027 ✍️</h2>
+
+      <div class="letter-paper">
+        <p id="typewriter-text"></p>
+      </div>
+
+      <div class="letter-controls">
+        <button id="instant-letter-btn" class="ghost-btn">عرض الرسالة كاملة ⚡</button>
+        <button class="next-btn" data-next="5">يلا نكتب أمنيتنا لـ 2027 🌟</button>
+      </div>
+    </section>
+
+    <!-- المرحلة 5: جرة الأمنيات المضيئة لـ 2027 -->
+    <section id="stage-5" class="stage-card">
+      <div class="pill-tag">CHAPTER 04 // 2027 WISH JAR</div>
+      <h2 class="card-title">جرة أمنياتنا في 2027 ✨</h2>
+      <p class="sub-text">اكتب أمنية أو وعد بينا في السنة الجديدة وشوفها بتنور جوه الجرة</p>
+
+      <div class="wish-jar-container">
+        <div class="jar-lid"></div>
+        <div id="jar-glass" class="jar-glass">
+          <div class="jar-star" style="top: 65%; left: 30%;">★ نفضل سوا طول العمر</div>
+        </div>
+      </div>
+
+      <div class="wish-input-row">
+        <input type="text" id="wish-input" placeholder="اكتب أمنيتك لـ 2027 هنا..." maxlength="45" />
+        <button id="add-wish-btn" class="action-pill">إضافة ✨</button>
+      </div>
+
+      <button class="next-btn" data-next="6">آخر سؤال قبل الاحتفال 👀</button>
+    </section>
+
+    <!-- المرحلة 6: السؤال الكوميدي التفاعلي -->
+    <section id="stage-6" class="stage-card">
+      <div class="pill-tag">CHAPTER 05 // FINAL CHECK</div>
+      <h2 id="playful-question" class="card-title">قولي بصراحة.. جاهز نكمل 2027 سوا؟ ❤️</h2>
+      <p id="playful-sub" class="sub-text">اختار بحكمة عشان زرار الرفض مش بيحب يتداس عليه 😂</p>
+
+      <div class="playful-arena">
+        <button id="yes-btn" class="yes-choice">طبعاً جاهز ونص! 😍🔥</button>
+        <button id="no-btn" class="no-choice">لأ مش جاهز 😒</button>
+      </div>
+    </section>
+
+    <!-- المرحلة 7: تذكرة 2027 الـ VIP + الاحتفال الكبير -->
+    <section id="stage-7" class="stage-card">
+      <div class="pill-tag">HAPPY NEW YEAR 2027 🎉</div>
+      <h2 class="card-title">كل سنة وإحنا مع بعض ❤️✨</h2>
+
+      <!-- تذكرة VIP قابلة للتحميل كصورة -->
+      <div id="vip-ticket" class="boarding-pass">
+        <div class="ticket-header">
+          <span>2027 VIP PASS</span>
+          <span>FIRST CLASS // FOREVER</span>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-row">
+            <div><small>من (FROM)</small><strong id="t-sender">فارس</strong></div>
+            <div class="ticket-icon">✈️ ❤️</div>
+            <div><small>إلى (TO)</small><strong id="t-receiver">أغلى الناس</strong></div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-wish">
+            <small>أمنية 2027 المسجلة:</small>
+            <p id="t-wish">"نفضل سوا في كل سنيننا الجاية"</p>
+          </div>
+        </div>
+        <div class="ticket-footer">
+          <span>VALID THROUGH: 31 DEC 2027</span>
+          <span>CRAFTED BY FARES DEV</span>
+        </div>
+      </div>
+
+      <div class="finale-actions">
+        <button id="download-ticket-btn" class="next-btn">📸 حفظ التذكرة كصورة للستوري</button>
+        <button id="restart-all-btn" class="ghost-btn">إعادة التجربة من الأول ↻</button>
+      </div>
+
+      <a href="https://wa.me/201000000000?text=%D8%A7%D9%87%D9%84%D8%A7%20%D9%8A%D8%A7%20%D9%81%D8%A7%D8%B1%D8%B3%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B7%D9%84%D8%A8%20%D9%85%D9%88%D9%82%D8%B9%20%D9%87%D8%AF%D9%8A%D8%A9%20%D8%B1%D8%A7%D8%B3%20%D8%A7%D9%84%D8%B3%D9%86%D8%A9%202027%20%D8%B2%D9%8A%20%D8%AF%D9%87" target="_blank" class="brand-watermark">
+        صُنع بكل حب بواسطة <strong>Fares Dev</strong> — اطلب نسختك الخاصة الآن ✨
+      </a>
+    </section>
+
+  </main>
+
+  <!-- لوحة تحكم المخرج والعملاء (Client Customizer Modal) -->
+  <aside id="studio-drawer" class="studio-drawer hidden">
+    <div class="drawer-head">
+      <h3>⚙️ استوديو تخصيص العملاء</h3>
+      <button id="close-studio-btn">✕</button>
+    </div>
+
+    <div class="drawer-form">
+      <label>نوع الهدية (الثيم):</label>
+      <select id="mode-select">
+        <option value="theme-romantic">❤️ رومانسي (حبيبتي / حبيبي)</option>
+        <option value="theme-friends">🤝 صحاب وأخوات (Best Friends)</option>
+      </select>
+
+      <label>اسم الراسل (العميل):</label>
+      <input type="text" id="inp-sender" value="فارس" />
+
+      <label>اسم المستلم:</label>
+      <input type="text" id="inp-receiver" value="قدورتي" />
+
+      <label>تاريخ البداية (لحساب العداد):</label>
+      <input type="date" id="inp-date" value="2026-04-19" />
+
+      <label>رفع ملف صوتي / أغنية (MP3):</label>
+      <input type="file" id="inp-audio" accept="audio/*" />
+
+      <label>الرسالة الطويلة (المرحلة 4):</label>
+      <textarea id="inp-letter" rows="4">سنة 2026 كانت أجمل سنة في حياتي عشان إنتِ فيها.. كل لحظة عدت علينا كانت بتأكدلي إن وجودك هو أحلى نعمة. داخلين 2027 وإحنا مع بعض، ويا رب تبقى سنة كلها فرحة ونجاح لينا سوا ❤️</textarea>
+
+      <label>رفع صور الذكريات (اختر حتى 4 صور):</label>
+      <input type="file" id="inp-photos" accept="image/*" multiple />
+
+      <button id="apply-custom-btn" class="next-btn full-w">حفظ وتطبيق التعديلات ✅</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
